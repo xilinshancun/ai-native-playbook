@@ -41,3 +41,13 @@
 | Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system) | 子任务要有目标、输出格式、工具与来源和边界；按任务规模给预算；token 约为普通对话的 15 倍；共享上下文多、依赖多的任务不宜拆分 | 公司自报 |
 | Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | 编排者与 worker、评测者与优化者两种模式，以及各自的适用条件 | 公司文章 |
 | Anthropic, [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | 用进度文件和 git 历史让新会话接手 | 公司文章 |
+
+## 选型、机制和适用范围
+
+| 一手资料 | 可迁移的做法与条件 |
+| --- | --- |
+| [Berkeley，Roofline](https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/EECS-2008-134.html) | 对浮点 kernel 用运算强度和内存带宽估上限。排队、锁等待需要另建模型。 |
+| [Google Research，Measuring the Effects of Data Parallelism](https://research.google/pubs/measuring-the-effects-of-data-parallelism-on-neural-network-training/) 与 [MLPerf Training](https://mlcommons.org/benchmarks/training/) | Google 实验表明 batch 与达标步数的关系随工作负载变化。MLPerf 用达到目标质量的时间比较系统。 |
+| [PLoRA，ICML 2026](https://proceedings.mlr.press/v306/yan26q.html) | 作者分别报告多任务训练吞吐和整批微调工期。评估调度时应选与交付目标一致的量。 |
+| [SpecForge，第 5、6 节](https://arxiv.org/html/2603.18567v1) | 作者允许双方按显存调 batch，用训练 tokens/s 比较整套方案，另用微基准检验算子。在服务侧分别对照普通解码和已有草稿模型。引用收益时保留对照和计时边界。 |
+| [Google SRE Workbook，Canarying Releases](https://sre.google/workbook/canarying-releases/) | 上线时用小范围候选与同期对照观察用户指标，考虑流量和共享依赖造成的偏差。 |
