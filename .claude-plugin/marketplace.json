@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "ai-native-playbook",
+  "description": "Skills for engineering with AI agents: two-reader design docs, technical writing, and performance optimization (Chinese).",
+  "owner": {
+    "name": "xilinshancun",
+    "url": "https://github.com/xilinshancun"
+  },
+  "plugins": [
+    {
+      "name": "ai-native-playbook",
+      "source": "./",
+      "description": "design-doc, technical-writing and performance-optimization skills.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "repository": "https://github.com/xilinshancun/ai-native-playbook",
+      "keywords": ["design-doc", "technical-writing", "performance", "skills"]
+    }
+  ]
+}
