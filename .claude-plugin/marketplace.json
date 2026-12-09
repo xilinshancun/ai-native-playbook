@@ -11,7 +11,6 @@
       "name": "ai-native-playbook",
       "source": "./",
       "description": "design-doc, technical-writing and performance-optimization skills.",
-      "version": "0.1.0",
       "license": "MIT",
       "repository": "https://github.com/xilinshancun/ai-native-playbook",
       "keywords": ["design-doc", "technical-writing", "performance", "skills"]

@@ -40,6 +40,8 @@
 /plugin install ai-native-playbook@ai-native-playbook
 ```
 
+插件跟随本仓库的提交更新。更新时运行 `/plugin marketplace update ai-native-playbook`，也可以在 `/plugin` 的 Marketplaces 页面为它打开自动更新。
+
 **Codex 和其他 agent**：用 [skills](https://github.com/vercel-labs/skills) 命令行安装，可以只装其中一个。`-g` 表示装到用户目录，所有项目都能用。
 
 ```sh

@@ -45,15 +45,25 @@
 
 ## 3. 依据
 
-**一份文档难以同时服务两类读者。** 教育心理学里的专长逆转效应（expertise reversal effect）指出：对新手有效的分步讲解，对熟手是额外负担；熟手习惯的精简写法，新手又跟不上（[Kalyuga, 2007](https://doi.org/10.1007/s10648-007-9054-3)）。一项对约 25,000 段 Bing Copilot 对话的分析也发现，回答水平低于用户水平的对话，预测满意度较低，任务越复杂越明显（[Palta 等, 2025](https://arxiv.org/abs/2502.18685)）。这里的用户水平和满意度都是模型标注的，结果是相关关系。即便如此，它也提示评审版不该为了照顾新手而写得冗长。
+### 一份文档难以同时服务两类读者
 
-**熟悉度随问题变化。** ACL 2026 的 ExPerT 论文（[Park 等](https://arxiv.org/abs/2607.01242)）做了两组实验。第一组 40 人提了 1,270 个问题，每个问题都让用户自报熟悉程度，按自报水平调整的回答，满意度从 3.71 升到 4.36（5 分制）。第二组 16 人回访，改用 ExPerT 推断的水平，满意度从 3.586 升到 3.975；同一组里按自报水平调整是 4.010。论文的出发点是同一个用户在不同问题上的水平不同，这一点来自参与者的自报和观察，没有做统计检验。design-doc 让用户自己逐个概念标熟悉度，更接近第一组的做法。
+教育心理学里的专长逆转效应（expertise reversal effect）指出：对新手有效的分步讲解，对熟手是额外负担；熟手习惯的精简写法，新手又跟不上（[Kalyuga, 2007](https://doi.org/10.1007/s10648-007-9054-3)）。一项对约 25,000 段 Bing Copilot 对话的分析也发现，回答水平低于用户水平的对话，预测满意度较低，任务越复杂越明显（[Palta 等, 2025](https://arxiv.org/abs/2502.18685)）。这里的用户水平和满意度都是模型标注的，结果是相关关系。即便如此，它也提示评审版不该为了照顾新手而写得冗长。
 
-**读懂了不等于学会了。** Anthropic 2026 年 1 月发表了一项随机对照实验：52 名没用过 Trio 的工程师学习这个 Python 异步编程库，用 AI 的组测验平均 50%，手写组 67%。用 AI 的人里，全部交给 AI 写代码的低于 40%，只问概念问题的 65%，先让 AI 生成代码再追问原理的 86%。后几组每组只有 2 到 7 人，作者也说明这只能说明相关（[Shen, Tamkin, 2026](https://arxiv.org/abs/2601.20245)）。另一项研究让没有技术背景的用户看机器学习模型的局部解释（SHAP），发现他们会高估自己对模型整体行为的理解（[Chromik 等, IUI 2021](https://doi.org/10.1145/3397481.3450644)）。这两项研究的对象都和设计文档不同；design-doc 据此做了一个设计选择：自用版用预测题检验，读起来顺畅不算数。
+### 熟悉度随问题变化
 
-**不懂就接受，会积累认知债。** 认知债（cognitive debt）指系统实际在做什么，和开发者对它理解了多少，两者之间的差距。一篇综述整理了 76 个实践者来源：开发者没弄懂就接受 AI 给的方案，认知债会在能跑的代码和通过的测试后面悄悄积累。文中列出的应对办法包括记录设计理由和合入前的理解检查（[Tavantzis, Storey 等, 2026](https://arxiv.org/abs/2610.37888)）。决定表和自测关卡对应的就是这两条。
+ACL 2026 的 ExPerT 论文（[Park 等](https://arxiv.org/abs/2607.01242)）做了两组实验。第一组 40 人提了 1,270 个问题，每个问题都让用户自报熟悉程度，按自报水平调整的回答，满意度从 3.71 升到 4.36（5 分制，差异显著）。第二组 16 人回访，改用 ExPerT 推断的水平，满意度从 3.586 升到 3.975；同一组里按自报水平调整是 4.010，和推断水平之间的差异不显著。论文的出发点是同一个用户在不同问题上的水平不同，这一点来自参与者的自报和定性观察。design-doc 让用户自己逐个概念标熟悉度，更接近第一组的做法。
 
-**工程界早有类似的分法。** Rust 的 RFC 模板要求同一个提案写两部分：Guide-level explanation 像教另一个 Rust 程序员那样讲，Reference-level explanation 写到能照着实现（[RFC 模板](https://github.com/rust-lang/rfcs/blob/master/0000-template.md)）。W3C TAG 把 explainer 和 spec 分开：explainer 先写，用来讲清动机和备选方案，形成共识后再写 spec（[Writing Effective Explainers](https://www.w3.org/TR/explainer-explainer)）。
+### 读懂了不等于学会了
+
+Anthropic 2026 年 1 月发表了一项随机对照实验：52 名没用过 Trio 的工程师学习这个 Python 异步编程库。按 Anthropic 的[博客文章](https://www.anthropic.com/research/AI-assistance-coding-skills)，用 AI 的组测验平均 50%，手写组 67%；用 AI 的人里，全部交给 AI 写代码的低于 40%，只问概念问题的 65%，先让 AI 生成代码再追问原理的 86%。后几组每组只有 2 到 7 人，作者也说明这只能说明相关。论文（[Shen, Tamkin](https://arxiv.org/abs/2601.20245)，arXiv v3）用原始分报告同一结果：两组均值差 4.15 分（满分 27，d = 0.738，p = 0.01）。另一项研究让没有技术背景的用户看机器学习模型的局部解释（SHAP），发现他们会高估自己对模型整体行为的理解（[Chromik 等, IUI 2021](https://doi.org/10.1145/3397481.3450644)）。这两项研究的对象都和设计文档不同；design-doc 据此做了一个设计选择：自用版用预测题检验，读起来顺畅不算数。
+
+### 不懂就接受，会积累认知债
+
+认知债（cognitive debt）指系统实际在做什么，和开发者对它理解了多少，两者之间的差距。一篇综述整理了 76 个实践者来源：开发者没弄懂就接受 AI 给的方案，认知债会在能跑的代码和通过的测试后面悄悄积累。文中列出的应对办法包括记录设计理由和合入前的理解检查（[Tavantzis 等, 2026](https://arxiv.org/abs/2610.37888)）。决定表和自测关卡对应的就是这两条。
+
+### 工程界早有类似的分法
+
+Rust 的 RFC 模板要求同一个提案写两部分：Guide-level explanation 像教另一个 Rust 程序员那样讲，Reference-level explanation 写清实现方式和边界情况（[RFC 模板](https://github.com/rust-lang/rfcs/blob/master/0000-template.md)）。W3C TAG 把 explainer 和 spec 分开：explainer 先写，用来讲清动机和备选方案，形成共识后再写 spec（[Writing Effective Explainers](https://www.w3.org/TR/explainer-explainer)）。
 
 更完整的来源和可信度见 skill 的[依据与借鉴](../skills/design-doc/references/sources.md)。
 
@@ -67,7 +77,7 @@
 | [dzhng/skills `explore-unknowns`](https://github.com/dzhng/skills/blob/main/skills/plan/explore-unknowns/SKILL.md) | 按四个象限梳理已知和未知 | 同上 |
 | [tw93/Waza `learn`](https://github.com/tw93/Waza/blob/main/skills/learn/SKILL.md) | 研究陌生领域的六步流程 | 产出是文章，不是设计 |
 | [mattpocock/skills `teach`](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) | 有状态的学习目录，用回忆练习巩固 | 用于学技能，没有接到设计流程 |
-| [mattpocock/skills `grilling`](https://github.com/mattpocock/skills/tree/main/skills) | 逐轮追问设计决定，每题附推荐答案 | 前提是你已经答得上来 |
+| [mattpocock/skills `grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md) | 逐轮追问设计决定，每题附推荐答案 | 前提是你已经答得上来 |
 | [obra/superpowers `brainstorming`](https://github.com/obra/superpowers/blob/main/skills/brainstorming/SKILL.md) | 一次问一个问题，比较方案，写设计，再让新 subagent 检查 | 熟悉度靠推断，不直接问；只产出一份文档 |
 | [anthropics/skills `doc-coauthoring`](https://github.com/anthropics/skills/blob/main/skills/doc-coauthoring/SKILL.md) | 收集背景，逐节写，用无上下文的新会话做读者测试 | 不区分作者自用和评审 |
 | [blader/humanizer](https://github.com/blader/humanizer)、[op7418/Humanizer-zh](https://github.com/op7418/humanizer-zh) | 按维基百科 Signs of AI writing 去掉 AI 写作痕迹 | 只改写法，不管理解 |
