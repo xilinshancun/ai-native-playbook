@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="318" viewBox="0 0 420 318" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">同一次导出在什么时候回复</title>
+  <desc id="desc">旧服务生成文件后才回复下载地址。新服务接受任务后先回复编号，后台生成文件，用户在就绪时查询取得下载地址。</desc>
+  <rect width="420" height="318" fill="white" />
+  <text x="109" y="30" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600">旧服务</text>
+  <rect x="18" y="48" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="109" y="77" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">接受导出请求</text>
+  <path d="M 109 94 V 117" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="104,110 114,110 109,117" fill="#38546b" />
+  <rect x="18" y="120" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="109" y="149" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">生成文件</text>
+  <path d="M 109 166 V 189" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="104,182 114,182 109,189" fill="#38546b" />
+  <rect x="18" y="192" width="182" height="46" rx="7" fill="#fff0cf" stroke="#66808f" />
+  <text x="109" y="221" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600">回复下载地址</text>
+  <path d="M 109 238 V 261" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="104,254 114,254 109,261" fill="#38546b" />
+  <rect x="18" y="264" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="109" y="293" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">用户取得地址</text>
+  <text x="311" y="30" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="600">新服务</text>
+  <rect x="220" y="48" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="311" y="77" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">接受导出请求</text>
+  <path d="M 311 94 V 117" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="306,110 316,110 311,117" fill="#38546b" />
+  <rect x="220" y="120" width="182" height="46" rx="7" fill="#fff0cf" stroke="#66808f" />
+  <text x="311" y="149" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="600">回复任务编号</text>
+  <path d="M 311 166 V 189" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="306,182 316,182 311,189" fill="#38546b" />
+  <rect x="220" y="192" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="311" y="221" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">后台生成文件</text>
+  <path d="M 311 238 V 261" fill="none" stroke="#38546b" stroke-width="2" />
+  <polygon points="306,254 316,254 311,261" fill="#38546b" />
+  <rect x="220" y="264" width="182" height="46" rx="7" fill="#edf4f8" stroke="#66808f" />
+  <text x="311" y="293" fill="#142f43" text-anchor="middle" font-family="PingFang SC, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="400">用户查询取得地址</text>
+</svg>
