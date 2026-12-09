@@ -46,12 +46,18 @@
 npx skills add xilinshancun/ai-native-playbook --skill design-doc -g
 ```
 
-**手动**：克隆仓库，把需要的目录链接到 agent 的 skill 目录。以后 `git pull` 就能更新。
+**手动**：克隆仓库，把需要的目录链接到 agent 的 skill 目录。以后 `git pull` 就能更新。如果目标位置已经有同名 skill，先比对内容再替换。
 
 ```sh
 git clone https://github.com/xilinshancun/ai-native-playbook.git
-ln -s "$PWD/ai-native-playbook/skills/design-doc" ~/.claude/skills/design-doc    # Claude Code
-ln -s "$PWD/ai-native-playbook/skills/design-doc" ~/.agents/skills/design-doc    # Codex
+
+# Claude Code
+mkdir -p ~/.claude/skills
+ln -s "$PWD/ai-native-playbook/skills/design-doc" ~/.claude/skills/design-doc
+
+# Codex
+mkdir -p ~/.agents/skills
+ln -s "$PWD/ai-native-playbook/skills/design-doc" ~/.agents/skills/design-doc
 ```
 
 ## 目录
@@ -66,6 +72,8 @@ paradigms/     方法文章：做法、依据和局限
 
 ## 来历与许可
 
-`technical-writing` 和 `performance-optimization` 原先放在 work-assistant 仓库，迁到这里时保留了提交历史。各 skill 借鉴的外部做法列在它的 `references/sources.md` 里。
+`technical-writing` 和 `performance-optimization` 原先放在 [work-assistant](https://github.com/xilinshancun/work-assistant) 仓库，迁到这里时保留了提交历史。两个目录里各有一份原仓库的 MIT 许可（Copyright (c) 2026 Work Assistant contributors），单独安装其中一个时也会带上。
 
-本仓库使用 [MIT 许可](LICENSE)。
+各 skill 借鉴的外部做法：[design-doc](skills/design-doc/references/sources.md)（第三方许可见 [NOTICE.md](skills/design-doc/NOTICE.md)）、[performance-optimization](skills/performance-optimization/references/sources.md)、[technical-writing](skills/technical-writing/SKILL.md)（在开头说明）。
+
+本仓库其余内容使用 [MIT 许可](LICENSE)。

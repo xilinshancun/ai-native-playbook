@@ -7,10 +7,10 @@
 | 来源 | 支持的内容 | 可信度 |
 | --- | --- | --- |
 | Kalyuga, [Expertise Reversal Effect and Its Implications for Learner-Tailored Instruction](https://doi.org/10.1007/s10648-007-9054-3)（Educational Psychology Review, 2007）；Kalyuga, Ayres, Chandler, Sweller, Expertise reversal effect（Educational Psychologist, 2003） | 对新手有效的分步讲解，对熟手会变成额外负担。同一份讲解难以同时适合两类读者，所以分自用版和评审版，全「熟」时不写讲解 | 综述与论文 |
-| Palta 等, [Speaking the Right Language](https://arxiv.org/abs/2502.18685)（arXiv 2502.18685, 2025） | 分析 25,000 段 Bing Copilot 对话：回答水平低于用户水平时体验变差，任务越复杂越明显。所以评审版不教基础概念 | 预印本 |
-| Park, Tark, Gong, [ExPerT](https://arxiv.org/abs/2607.01242)（ACL 2026） | 用户的专业程度随每个问题变化，按问题推断后调整回答，40 人 1,270 个问题的研究中满意度从 3.71 升到 4.36。所以熟悉度按概念标，不按领域标 | 会议论文 |
+| Palta 等, [Speaking the Right Language](https://arxiv.org/abs/2502.18685)（arXiv 2502.18685, 2025） | 分析约 25,000 段 Bing Copilot 对话：回答水平低于用户水平的对话，预测满意度较低，任务越复杂越明显。用户水平和满意度都是模型标注的，结果是相关关系。据此评审版不教基础概念 | 预印本，相关性结果 |
+| Park, Tark, Gong, [ExPerT](https://arxiv.org/abs/2607.01242)（ACL 2026） | 第一组 40 人、1,270 个问题，按用户逐题自报的水平调整回答，满意度从 3.71 升到 4.36（§5.1）；第二组 16 人回访，用 ExPerT 推断的水平时从 3.586 升到 3.975，按自报水平为 4.010（§5.2）。「水平随问题变化」来自参与者自报，没有统计检验。据此熟悉度按概念由用户自己标 | 会议论文 |
 | Shen, Tamkin, [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245)；Anthropic, [How AI assistance impacts the formation of coding skills](https://www.anthropic.com/research/AI-assistance-coding-skills)（2026-01-29） | 52 名没用过 Trio 的工程师随机分组。用 AI 的组测验平均 50%，手写组 67%。全部交给 AI 的人低于 40%，只问概念问题的人 65%，先生成代码再追问原理的人 86%；后几组每组 2 到 7 人，只能说明相关。所以自用版要靠预测题检验，不能只靠阅读 | 随机对照实验，公司自报 |
-| Chromik 等, [I Think I Get Your Point, AI! The Illusion of Explanatory Depth in Explainable AI](https://doi.org/10.1145/3397481.3450644)（IUI 2021） | 用户会高估自己从 AI 解释中得到的理解。所以「读起来懂了」不算通过，要换条件预测 | 会议论文 |
+| Chromik 等, [I Think I Get Your Point, AI! The Illusion of Explanatory Depth in Explainable AI](https://doi.org/10.1145/3397481.3450644)（IUI 2021） | 没有技术背景的用户看了模型的局部解释（SHAP）后，会高估自己对模型整体行为的理解。研究对象不是设计文档；「读起来懂了不算通过，要换条件预测」是本 skill 据此做的设计选择 | 会议论文 |
 | Tavantzis, Storey 等, [Cognitive Debt in the GenAI Era](https://arxiv.org/abs/2610.37888)（arXiv 2610.37888, 2026） | 综述 76 个实践者来源：开发者不理解就接受 AI 方案时，认知债会在能跑的代码后面积累。列出的应对包括记录设计理由和合入前的理解检查。所以要有决定表和自测关卡 | 灰色文献综述，预印本 |
 | luminousmen, [Stop Feeding Me AI Slop](https://luminousmen.com/post/stop-feeding-me-ai-slop/)（2026-03-16） | AI 写的「备选方案」一节常常没人真正比较过。所以评审版要求每个备选方案都有落在本项目约束上的放弃原因 | 公开讨论 |
 | wasteman, [I'm Not Reading Your AI-Generated Design Doc](https://substack.wasteman.codes/p/im-not-reading-your-ai-generated)（2026-09-08） | 设计文档要写清目的和读者，列出希望讨论的具体问题和希望谁来评审。所以评审版开头先写请评审者决定的事 | 公开讨论 |
@@ -19,11 +19,11 @@
 
 ## 借鉴的开源 skill
 
-本 skill 借鉴了下列开源 skill 的做法，没有复制其文字。
+本 skill 借鉴了下列开源 skill 的做法。主线第 3 步是对 `blindspot` 相应段落的改编，原作许可见 [NOTICE.md](../NOTICE.md)；其余只借鉴做法，没有复制文字。
 
 | skill | 借鉴的做法 | 本 skill 的位置 |
 | --- | --- | --- |
-| [vinta/hal-9000 `blindspot`](https://github.com/vinta/hal-9000/blob/main/skills/blindspot/SKILL.md) | 用户说「没用过」「第一次做」时扫描盲区；按目的、形态、机制排序；事前验尸问题；控制在一页 | 主线第 3 步 |
+| [vinta/hal-9000 `blindspot`](https://github.com/vinta/hal-9000/blob/1ad106cee5d96cb1b8c35731455db48d2a5da693/skills/blindspot/SKILL.md)（MIT） | 用户说「没用过」「第一次做」时扫描盲区；按目的、形态、机制排序；事前验尸问题；控制在一页 | 主线第 3 步（改编） |
 | [dzhng/skills `explore-unknowns`](https://github.com/dzhng/skills/blob/main/skills/plan/explore-unknowns/SKILL.md) | 区分已知与未知；合入前确认理解 | 主线第 3 步、第 6 步 |
 | [tw93/Waza `learn`](https://github.com/tw93/Waza/blob/main/skills/learn/SKILL.md) | 支持用户思考而不是代替思考；动手前先让用户校对核心术语 | 主线第 2 步 |
 | [mattpocock/skills `teach`](https://github.com/mattpocock/skills/blob/main/skills/productivity/teach/SKILL.md) | 区分当下记得和长期记住，用回忆练习防止误以为自己懂了；不信任模型的参数记忆 | 预测题、主线第 1 步 |
